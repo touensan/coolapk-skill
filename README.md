@@ -31,6 +31,10 @@ scripts/coolapk operations
 
 ## 导入自己的登录凭据
 
+**[打开酷安 Cookie 助手](https://codeb.baiyun.si/tools/coolapk-cookie/)** · [下载 Chrome / Edge 扩展](https://codeb.baiyun.si/tools/coolapk-cookie/downloads/coolapk-cookie-helper.zip)
+
+在电脑浏览器安装一次扩展，登录酷安后点击「读取 Cookie」，即可复制或下载完整 Cookie（包括 HttpOnly 字段）。在线页提供安装指引，实际读取在本地扩展中完成，不向网页或其他服务器上传。普通网页受浏览器隔离限制，不能直接读取酷安登录态；手机浏览器与 Firefox 暂不支持此安装包。源码、权限与测试见 [Cookie 助手说明](tools/cookie-helper/README.md)。
+
 本仓库不提供账号或 Cookie。把从本人酷安登录会话取得的完整 Cookie 保存到权限为 `0600` 的本地文件，再导入：
 
 ```bash

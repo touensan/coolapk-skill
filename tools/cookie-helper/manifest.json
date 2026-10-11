@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "酷安 Cookie 助手",
+  "version": "1.0.0",
+  "description": "从当前浏览器的酷安登录会话读取 Cookie，在本地复制或导出，供 CoolAPK Skill 使用。",
+  "minimum_chrome_version": "109",
+  "permissions": ["cookies", "clipboardWrite"],
+  "host_permissions": ["https://*.coolapk.com/*"],
+  "incognito": "not_allowed",
+  "action": {
+    "default_title": "酷安 Cookie 助手",
+    "default_popup": "popup.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

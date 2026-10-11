@@ -17,4 +17,5 @@ attempts/
 exports/
 drafts/
 *.zip
+!docs/downloads/coolapk-cookie-helper.zip
 .DS_Store
