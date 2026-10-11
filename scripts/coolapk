@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+task_script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+task_runtime="${COOLAPK_PYTHON:-${COOLAPK_STATE_DIR:-$HOME/.local/share/coolapk}/venv/bin/python}"
+if [ ! -x "$task_runtime" ]; then
+  printf '%s\n' '酷安运行环境缺失，请运行 scripts/setup.sh。' >&2
+  exit 2
+fi
+exec "$task_runtime" "$task_script_dir/coolapk.py" "$@"

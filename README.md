@@ -1,0 +1,102 @@
+# CoolAPK Skill · 酷安
+
+面向 Codex 的酷安技能，附带可独立使用的 Python CLI。支持搜索与阅读、分页导出、普通动态和长图文发布，以及评论、收藏、关注、通知、私信、应用和数码相关操作。
+
+基于 [daimiaopeng/coolapk-desktop](https://github.com/daimiaopeng/coolapk-desktop/) 的 API 实现，采用 [MIT License](LICENSE)。这是非官方客户端工具。
+
+## 功能
+
+- **179 个具名 API 操作**：112 个读取、67 个写入，使用 `operations` 查看完整列表。
+- 阅读动态/长图文，输出 Markdown 或 JSON；搜索动态、用户、话题、应用和数码。
+- 分页采集、游标、去重和 JSONL 断点续采。
+- 普通配图动态、长图文、回答、转发和本人内容编辑。
+- 图片 OSS 上传、头像更新、评论和图片私信。
+- 写操作默认预览，发布文件锁与提交记录防止同一草稿重复提交。
+- 独立凭据文件、敏感字段脱敏、可选 HTTP/SOCKS 代理。
+
+接口契约已实现不代表全部接口均已实测可用。当前文章详情可能要求酷安官方滑块验证；本版本真实读取测试遇到了该限制。写入与上传通过离线测试，尚未进行真实发帖验证。详细范围见 [验证说明](references/verification.md)。
+
+## 安装
+
+需要 Linux 或 macOS、Bash、Python 3.8–3.12 和 pip 22.3+。当前验证环境为 Linux / Python 3.8；Windows 可在 WSL 中使用。脚本使用独立 venv，不修改系统 Python 包。
+
+```bash
+git clone https://github.com/touensan/coolapk-skill.git "${CODEX_HOME:-$HOME/.codex}/skills/coolapk"
+cd "${CODEX_HOME:-$HOME/.codex}/skills/coolapk"
+bash scripts/setup.sh
+scripts/coolapk operations
+```
+
+如果目标目录已有技能，请先检查并保留自己的修改，不要覆盖现有文件。
+
+## 导入自己的登录凭据
+
+本仓库不提供账号或 Cookie。把从本人酷安登录会话取得的完整 Cookie 保存到权限为 `0600` 的本地文件，再导入：
+
+```bash
+scripts/coolapk auth-import --cookie-file /absolute/path/cookie.txt
+scripts/coolapk whoami
+```
+
+导入会先校验当前账号，再保存到 `~/.local/share/coolapk/credentials.json`。凭据文件不在技能目录内；请勿提交到 Git。可用 `COOLAPK_STATE_DIR` 指定状态与运行环境目录，用 `COOLAPK_PYTHON` 指定已有 Python 环境。
+
+## 使用
+
+在 Codex 中可以说：
+
+- “用 $coolapk 搜索关于某款手机的讨论，整理来源链接。”
+- “用 $coolapk 阅读这篇文章，并总结评论中的观点。”
+- “用 $coolapk 为这篇文字和图片准备长图文草稿。”
+- “用 $coolapk 发布这份已经确定的草稿。”
+
+CLI 示例中的 ID 和路径应替换为实际值：
+
+```bash
+scripts/coolapk search '关键词' --type feed --output /absolute/path/search.json
+scripts/coolapk read 12345678 --output /absolute/path/article.md
+scripts/coolapk call replies --param id=12345678 --param page=1
+scripts/coolapk collect user-feeds --param uid=123456 --pages 3 --output /absolute/path/feeds.jsonl
+scripts/coolapk collect user-feeds --param uid=123456 --pages 3 --output /absolute/path/feeds.jsonl --resume
+```
+
+准备长图文草稿并预览：
+
+```bash
+scripts/coolapk draft --kind article --title '文章标题' \
+  --text-file /absolute/path/body.txt \
+  --image /absolute/path/photo.jpg \
+  --output /absolute/path/draft.json
+scripts/coolapk publish --draft /absolute/path/draft.json
+```
+
+明确要发布时执行：
+
+```bash
+scripts/coolapk publish --draft /absolute/path/draft.json --execute
+```
+
+其他写操作同样默认预览，执行时加 `--execute`。`GET` 方法也可能是写操作，客户端按具体操作分类。网络中断或发布结果不确定时先核实账号动态，不能直接重发。
+
+参数、正文模型及代理用法：
+
+- [技能入口](SKILL.md)
+- [API 操作索引](references/api-operations.md)
+- [发布、编辑、评论和私信](references/publishing.md)
+- [登录会话与代理](references/network-auth.md)
+- [验证范围与限制](references/verification.md)
+
+## 测试
+
+测试使用模拟响应，不会向真实酷安账号发帖、上传或发送私信。
+
+```bash
+"${COOLAPK_PYTHON:-${COOLAPK_STATE_DIR:-$HOME/.local/share/coolapk}/venv/bin/python}" scripts/test_client.py
+```
+
+当前包含 14 项行为测试，覆盖预览零写入、请求格式、认证字段隔离、重复提交保护、编辑保留字段、分页续采与敏感信息脱敏。
+
+## 上游与许可证
+
+签名算法、认证数据和请求契约参考 [coolapk-desktop](https://github.com/daimiaopeng/coolapk-desktop/)，固定提交为 `a2607fe7134a1b32e10e4ca0f597000faca7bb40`。上游文档与源码存在差异时，本项目采用该提交的源码契约。
+
+项目代码以 [MIT](LICENSE) 开源。上游版权声明与 MIT 授权保留在 [assets/LICENSE.upstream](assets/LICENSE.upstream)，具体来源见 [第三方说明](THIRD_PARTY_NOTICES.md)。酷安的品牌与服务端内容不由本仓库授予权利。

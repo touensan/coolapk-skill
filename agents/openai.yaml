@@ -1,0 +1,4 @@
+interface:
+  display_name: "酷安"
+  short_description: "阅读搜索酷安文章，发布动态和图文，管理评论收藏私信及个人账号"
+  default_prompt: "使用 $coolapk 阅读酷安内容，或根据我的明确指令发布图文和管理账号。"
