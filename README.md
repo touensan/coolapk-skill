@@ -29,6 +29,30 @@ scripts/coolapk operations
 
 如果目标目录已有技能，请先检查并保留自己的修改，不要覆盖现有文件。
 
+### 中国大陆下载加速（可选）
+
+上面的 GitHub 安装方式保持不变。访问 GitHub 不畅时，可选择 Codeb 提供的固定版本安装包；无需 Git，也不会修改系统代理或 Git 配置：
+
+```bash
+coolapk_installer="$(mktemp)"
+curl -fL https://codeb.baiyun.si/tools/coolapk-skill/install.sh -o "$coolapk_installer" && \
+  bash "$coolapk_installer"
+rm -f "$coolapk_installer"
+```
+
+安装器下载 **v1.0.0** 压缩包、核对 SHA-256，再安装到 `${CODEX_HOME:-$HOME/.codex}/skills/coolapk` 并准备独立 Python 环境。已有目标目录时停止，不覆盖文件。可用 `--dir /absolute/path/coolapk` 指定目录，或用 `--skip-setup` 仅解压安装；依赖安装失败后可在技能目录重新运行 `bash scripts/setup.sh`。
+
+Codeb 加速仅针对 Skill 和安装器下载；Python 依赖继续使用当前 pip 源（默认 PyPI），不自动更换镜像。默认 GitHub 安装及 API 请求路径不受影响。
+
+### 压缩包下载
+
+| 来源 | v1.0.0 压缩包 | SHA-256 |
+| --- | --- | --- |
+| GitHub Release | [下载 ZIP](https://github.com/touensan/coolapk-skill/releases/download/v1.0.0/coolapk-skill-v1.0.0.zip) | [校验文件](https://github.com/touensan/coolapk-skill/releases/download/v1.0.0/coolapk-skill-v1.0.0.zip.sha256) |
+| Codeb（可选加速） | [下载 ZIP](https://codeb.baiyun.si/tools/coolapk-skill/releases/v1.0.0/coolapk-skill-v1.0.0.zip) | [校验文件](https://codeb.baiyun.si/tools/coolapk-skill/releases/v1.0.0/coolapk-skill-v1.0.0.zip.sha256) |
+
+两个来源提供相同文件。解压得到 `coolapk/`，放到你的 skills 目录后运行 `bash scripts/setup.sh` 即可。包内包含 `SKILL.md`、CLI、参考资料、Cookie 助手源码和 MIT 许可证，不含账号凭据、运行环境或用户数据。`RELEASE.json` 记录固定版本与来源提交；压缩包不会随 `main` 自动变化。
+
 ## 导入自己的登录凭据
 
 **[打开酷安 Cookie 助手](https://codeb.baiyun.si/tools/coolapk-cookie/)** · [下载 Chrome / Edge 扩展](https://codeb.baiyun.si/tools/coolapk-cookie/downloads/coolapk-cookie-helper.zip)
