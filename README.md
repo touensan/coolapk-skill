@@ -1,5 +1,7 @@
 # CoolAPK Skill · 酷安
 
+**[夸克网盘离线下载](https://pan.quark.cn/s/a332e6160770)**　下载 Skill 安装包并按下方说明安装。 文件夹内附版本和 SHA-256 校验值。
+
 面向 Codex 的酷安技能，附带可独立使用的 Python CLI。支持搜索与阅读、分页导出、普通动态和长图文发布，以及评论、收藏、关注、通知、私信、应用和数码相关操作。
 
 基于 [daimiaopeng/coolapk-desktop](https://github.com/daimiaopeng/coolapk-desktop/) 的 API 实现，采用 [MIT License](LICENSE)。这是非官方客户端工具。
