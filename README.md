@@ -128,3 +128,12 @@ scripts/coolapk publish --draft /absolute/path/draft.json --execute
 签名算法、认证数据和请求契约参考 [coolapk-desktop](https://github.com/daimiaopeng/coolapk-desktop/)，固定提交为 `a2607fe7134a1b32e10e4ca0f597000faca7bb40`。上游文档与源码存在差异时，本项目采用该提交的源码契约。
 
 项目代码以 [MIT](LICENSE) 开源。上游版权声明与 MIT 授权保留在 [assets/LICENSE.upstream](assets/LICENSE.upstream)，具体来源见 [第三方说明](THIRD_PARTY_NOTICES.md)。酷安的品牌与服务端内容不由本仓库授予权利。
+
+问题反馈：[wsygxb@qq.com](mailto:wsygxb@qq.com)
+
+<details>
+<summary>微信</summary>
+
+<img src="docs/contact/wechat-feedback.jpg" width="240" alt="微信二维码">
+
+</details>
